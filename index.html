@@ -3,11 +3,48 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ТК · Отгрузки топлива</title>
+    <title>Ника · Отгрузки топлива</title>
     <link rel="stylesheet" href="/static/style.css" />
     <script defer src="/lib/exceljs.min.js"></script>
     <script defer src="/static/dashboard.js"></script>
-  </head>
+  <style>
+:root{color-scheme:dark;--bg:#081221;--panel:#121f32;--line:#25354b;--fg:#f0f7ff;--muted:#a9bdd3;--blue:#47e7ce;--gold:#ff9b59;--plan:#a3afff;--soft:#182941;--ink:#071927;--btn:#56ead2;--grid:#2c3b50;background:var(--bg);color:var(--fg)}
+:root.light{color-scheme:light;--bg:#eff5fa;--panel:white;--line:#d3dfea;--fg:#11263d;--muted:#4e6378;--blue:#007b73;--gold:#bb5014;--plan:#5d68c1;--soft:#e6eff9;--btn:#0a706c;--ink:white;--grid:#dbe5ed}
+body{min-height:100vh;background:radial-gradient(ellipse at 18% 0%,#16acb412,transparent 50%);font-family:"Segoe UI",Arial,sans-serif}
+header{background:var(--panel);color:inherit;border-bottom:1px solid var(--line)}
+.brand{letter-spacing:-.7px}.brand svg{stroke:var(--blue);fill:color-mix(in srgb,var(--blue) 12%,transparent)}
+.division,.local{color:var(--muted)}em{background:var(--blue);box-shadow:0 0 12px var(--blue)}
+#theme{border-radius:50%;font-size:21px;padding:0;width:36px;min-height:36px;margin-left:10px}
+h1{font-size:clamp(28px,3vw,36px);letter-spacing:-1.3px}h2{letter-spacing:-.35px;font-size:18px}
+button,.button,input,.empty,dialog,.table,.graphs article,.cards>div{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:16px}
+button,.button,input{border-radius:10px;font-weight:600;transition:background .16s,border-color .16s}
+button:hover,.button:hover{background:var(--soft);border-color:var(--blue)}
+.primary,.primary:hover{color:var(--ink);background:var(--btn);border-color:transparent}.primary:hover{filter:brightness(1.09)}
+.filter strong{color:var(--muted)}.filter button{background:var(--soft)}.filter button:hover{border-color:var(--blue)}
+#delta{margin-left:auto;color:var(--blue);font-weight:600;font-size:15px}#delta.behind{color:var(--gold)}
+.cards,.graphs{background:none;border:0;padding:0;gap:14px}
+.cards>div,.cards>div:nth-child(3),.cards>div:nth-child(4){padding:18px;border:1px solid var(--line);position:relative;color:var(--muted);background:var(--panel)}
+.cards>div:nth-child(3){background:linear-gradient(115deg,#097d79,#12555f);color:#e8ffff;border-color:#339e99}
+.value,.cards>div:nth-child(3) .value{color:var(--fg);font-size:clamp(23px,2.4vw,32px);font-variant-numeric:tabular-nums;margin-top:12px}
+.cards>div:nth-child(3) .value{color:white}.cards>div:last-child .value{color:var(--gold)}
+.value small{opacity:.85}.cards>div:first-child .value{color:var(--plan)}
+.cards>div:nth-child(2) .value{color:var(--blue)}
+.graphs article,.graphs article+article{padding:21px 20px 14px;border:1px solid var(--line);margin:0}
+.plot{height:205px}.plot text{fill:var(--muted)}.plot path[stroke="#e4ebf1"]{stroke:var(--grid)}
+.plot stop{stop-color:var(--blue)}.plot stop:first-child{stop-opacity:.34}
+.plot [fill="#c27039"]{fill:var(--gold)}.plot [stroke="#275daf"]{stroke:var(--blue)}.plot [fill="#275daf"]{fill:var(--blue);stroke:var(--panel)}
+.plot [stroke="#788697"]{stroke:var(--plan)}.plot [fill="#788697"]{fill:var(--plan)}
+.legend span:before{border-color:var(--plan)}.legend span+span:before{border-color:var(--blue)}
+th,dialog pre,tbody tr:hover{background:var(--soft)}th{color:var(--muted)}td,th{border-color:var(--line)}
+td b,td b.low{display:inline-block;padding:4px 9px;color:var(--blue);background:#15bda617;border-radius:7px}td b.low{color:var(--gold);background:#fe944018}
+td{padding-block:9px}.tip{background:#071526;border:1px solid #394d66;box-shadow:0 5px 16px #0003}
+dialog::backdrop{background:#030912a6;backdrop-filter:blur(4px)}dialog pre{border-radius:9px}dialog input{font-size:13px}
+[role=alert]{color:var(--gold);background:#ff97421a;border:1px solid var(--gold)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(min-width:951px){.cards>div:nth-child(3){overflow:hidden}.cards>div:nth-child(3):after{content:"";position:absolute;right:-43px;bottom:-61px;width:107px;height:107px;border-radius:50%;border:1px solid #88fff63d;box-shadow:0 0 0 12px #88fff611,0 0 0 24px #88fff611,0 0 0 36px #88fff611}}
+@media(max-width:950px){.cards,.graphs{gap:9px}.cards>div,.cards>div:nth-child(3),.cards>div:nth-child(4){padding:13px}.graphs article,.graphs article+article{padding:16px 12px}.filter{gap:8px}#delta{margin-left:0}}
+@media(max-width:740px){.local{font-size:0;gap:0}.division{display:block;font-size:12px;padding-left:9px;margin-left:0}.brand{font-size:18px;gap:4px}.brand svg{width:24px}#theme{margin-left:0}.filter input{width:calc(50% - 17px)}.filter strong{display:none}.actions{gap:7px}.cards>div:nth-child(3){text-align:center}.cards>div:nth-child(3) .value{margin-top:5px}.table .top{padding:16px}td,th{padding-inline:13px}.wrap{width:94%}#delta{width:100%;margin-top:5px}}
+</style></head>
   <body>
     <header>
       <div class="wrap flex">
@@ -25,16 +62,16 @@
             <path
               d="M18 2C14 9 6 15 6 21a12 11 0 0 0 24 0C30 15 22 9 18 2ZM11 21q0 5 6 6"
             /></svg
-          >ТК</b
+          >FuelDesk</b
         >
-        <span class="division">ООО «Топливная компания» · Бийск</span
-        ><span class="local"><em></em>Локальный режим</span>
+        <span class="division">ООО «Ника» · Бийск</span
+        ><span class="local"><em></em>Локальный режим</span><button id="theme" title="Сменить тему" aria-label="Сменить тему">☀</button>
       </div>
     </header>
     <main class="wrap">
       <div class="flex head">
         <div>
-          <h1>Отгрузки топлива, т</h1>
+          <h1>Отгрузки топлива</h1>
           <div class="source">
             <svg
               width="18"
@@ -98,7 +135,7 @@
           name="end"
           aria-label="Конец периода"
           required
-        /><button>Применить</button><a href="/">Весь период</a>
+        /><button>Применить</button><a href="/">Весь период</a><output id="delta"></output>
       </form>
       <div id="results" hidden>
         <section class="cards" aria-label="Сводка за период">
@@ -204,5 +241,22 @@
         </button>
       </form>
     </dialog>
-  </body>
+  <script>
+(()=>{
+const root=document.documentElement, toggle=document.getElementById('theme');
+function theme(light){
+ root.classList.toggle('light',light);toggle.textContent=light?'☾':'☀';
+ toggle.title=light?'Тёмная тема':'Светлая тема';toggle.setAttribute('aria-label',toggle.title)
+}
+try{theme(localStorage.getItem('nikaTheme')==='light')}catch(e){theme(false)}
+toggle.onclick=()=>{theme(!root.classList.contains('light'));try{localStorage.setItem('nikaTheme',root.classList.contains('light')?'light':'dark')}catch(e){}};
+const vals=document.querySelectorAll('.value'), out=document.getElementById('delta');
+new MutationObserver(()=>{
+ const [p,f]=Array.from(vals).slice(0,2).map(v=>Number(v.textContent.replace(/[\sт]/g,'').replace(',','.')));
+ if(!Number.isFinite(f-p))return;
+ out.classList.toggle('behind',f<p);
+ out.textContent=f===p?'План выполнен точно':(f>p?'Сверх плана +':'До плана осталось ')+Math.abs(f-p).toLocaleString('ru-RU')+' т'
+}).observe(document.querySelector('.cards'),{childList:true,subtree:true})
+})();
+</script></body>
 </html>
