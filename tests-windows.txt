@@ -1,0 +1,11 @@
+OK 1 - plan 100%
+OK 2 - delayed 2%
+OK 3 - zero denominator
+OK 4 - rounding
+OK 5 - CSV and date
+OK 6 - invalid date
+OK 7 - too many delayed
+OK 8 - negative plan
+OK 9 - fractional quantity
+OK 10 - missing column
+PASSED: 10
